@@ -35,6 +35,21 @@ description: |
 | 移到笔记集根层 | 组合 2～3 步 | ① 查 `noteId` ② 查 `knowledgeId` ③ `kb add --kb <knowledgeId> --note-id <noteId>`（不传 `--dir`） |
 | 删目录 | 组合 2～3 步 | ① 不知在哪个集则 `kb list` 再 `kb catalog --kb <id>` 匹配目录 ② 用户确认 ③ `zhizai kb rmdir <directoryId> --yes` |
 
+## 结果呈现标准（纯中文铁律，严禁中英混杂）
+
+- **全文纯中文红线（含表格及表格前后的所有说明文字）**：
+  - 面向用户回复时**全文只允许纯中文自然语言**（专有用户昵称如 `VibeNote` 除外）。
+  - **严禁出现任何 JSON 字段名、分页参数名或数据库内部码值**：禁止输出 `status`、`00A`、`00X`、`total`、`pages`、`pageNum`、`pageSize`、`hasNextPage`、`restricted`、`private`、`public`、`MEMBER`、`ADMIN`、`T`、`F`、`contentTotal`、`noteTotal`、`knowledgeEmpowerRole`、`knowledgeAttribute` 等任何英文键名或原始码值，也**严禁**用括号附带原值（如禁止写 `受限 (restricted)`、`正常（00A）`、`MEMBER（成员）`、`total=4`、`pages=1`）。
+  - **只答所问，禁止画蛇添足**：输出用户要求的列之后，不要在表格下方额外加「补充说明」去罗列用户未询问的内部状态（如状态码、是否公开、分页参数等）。
+- **枚举值强制中文映射（只输出箭头右侧纯中文）**：
+  - 角色（`knowledgeEmpowerRole` / `role`）：`ADMIN` → `管理员`；`MEMBER` 或空值 → `成员`。
+  - 可编辑权限（`knowledgeEmpowerEditable` / `editable`）：`T` / `true` → `可编辑`（或 `是`）；`F` / `false` → `不可编辑`（或 `否`）。
+  - 笔记集属性（`knowledgeAttribute`，仅用户问及时展示）：`private` → `私密`；`public` → `公开`；`restricted` → `部分可见`（禁止译为 `受限` 或附带 `(restricted)`）。
+  - 状态（`status`，仅用户问及时展示）：`00A` → `正常`（禁止出现 `status` 或 `00A`）。
+- **列对齐与单步边界**：
+  - 笔记集名称取 `knowledgeName`、分享人取 `userName`、笔记数取 `contentTotal`、创建时间取 `createTime`；用户点名要求返回的列须全部列出，不得遗漏。
+  - 用户仅查看收到的笔记集列表时，单步调 `kb shared` 即可（若总条数大于当页条数则翻页取齐），不要逐条额外调 `kb get`。
+
 ## 边界
 
 - `kb add`：未入集则新增关联；已在集内则改目录；不删笔记正文。已在目标目录可能失败「没有需要添加的笔记」。
