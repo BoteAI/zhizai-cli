@@ -57,6 +57,7 @@ func NewSaveCmd() *cobra.Command {
 		images      []string
 		remark      string
 		fileID      string
+		deviceSN    string
 	)
 
 	cmd := &cobra.Command{
@@ -108,6 +109,7 @@ func NewSaveCmd() *cobra.Command {
 				images:   images,
 				remark:   remark,
 				fileID:   fileID,
+				deviceSN: deviceSN,
 			})
 			if err != nil {
 				return err
@@ -176,7 +178,7 @@ func NewSaveCmd() *cobra.Command {
 	cmd.Flags().StringArrayVar(&images, "image", nil, "录音附图（可重复）")
 	cmd.Flags().StringVar(&remark, "remark", "", "图片备注")
 	cmd.Flags().StringVar(&fileID, "file-id", "", "已有 fileId，跳过上传（单文件类型）")
-
+	cmd.Flags().StringVar(&deviceSN, "device-sn", "", "录音卡 SN 码（传入且未指定 --source 时默认 recordingCard）")
 	return cmd
 }
 
@@ -196,6 +198,7 @@ type saveOpts struct {
 	images   []string
 	remark   string
 	fileID   string
+	deviceSN string
 }
 
 func resolveTextContent(content, contentFile string, useStdin bool, in io.Reader) (string, error) {
@@ -421,10 +424,15 @@ func buildCreateParams(c *client.Client, cmd *cobra.Command, kind string, paths 
 			}
 			imageIDs = append(imageIDs, up.FileID)
 		}
-
+		sn := strings.TrimSpace(opts.deviceSN)
 		src := strings.TrimSpace(opts.source)
 		if src == "" {
-			src = "offlineImport"
+			if sn != "" {
+				src = "recordingCard"
+			} else {
+				src = "offlineImport"
+			}
+
 		}
 		vc := &client.NoteVoiceContent{
 			VoiceFileID:     vfID,
@@ -435,6 +443,7 @@ func buildCreateParams(c *client.Client, cmd *cobra.Command, kind string, paths 
 			Duration:        strings.TrimSpace(opts.duration),
 			ImageFileIds:    imageIDs,
 			AppendNoteID:    strings.TrimSpace(opts.appendTo),
+			DeviceSN:        sn,
 			Latitude:        strings.TrimSpace(opts.lat),
 			Longitude:       strings.TrimSpace(opts.lng),
 			RecordingSource: src,
@@ -505,9 +514,9 @@ func buildCreateParams(c *client.Client, cmd *cobra.Command, kind string, paths 
 
 func writeSaveResult(cmd *cobra.Command, note *client.Note, state, warning string) error {
 	data := map[string]interface{}{
-		"noteId":    note.ID,
-		"title":     note.Title,
-		"note_type": note.NoteType,
+		"noteId":     note.ID,
+		"title":      note.Title,
+		"note_type":  note.NoteType,
 		"note_state": state,
 	}
 	if note.Abstract != "" {
@@ -515,6 +524,12 @@ func writeSaveResult(cmd *cobra.Command, note *client.Note, state, warning strin
 	}
 	if note.Summary != "" {
 		data["summary"] = note.Summary
+	}
+	if note.RecordingSource != "" {
+		data["recording_source"] = note.RecordingSource
+	}
+	if note.DeviceSN != "" {
+		data["device_sn"] = note.DeviceSN
 	}
 	if warning != "" {
 		data["warning"] = warning
@@ -528,6 +543,12 @@ func writeSaveResult(cmd *cobra.Command, note *client.Note, state, warning strin
 	fmt.Fprint(cmd.OutOrStdout(), ui.FormatFieldPair("Title", note.Title))
 	fmt.Fprint(cmd.OutOrStdout(), ui.FormatFieldPair("Type", client.NoteTypeLabel(note.NoteType)))
 	fmt.Fprint(cmd.OutOrStdout(), ui.FormatFieldPair("State", state))
+	if note.RecordingSource != "" {
+		fmt.Fprint(cmd.OutOrStdout(), ui.FormatFieldPair("Source", note.RecordingSource))
+	}
+	if note.DeviceSN != "" {
+		fmt.Fprint(cmd.OutOrStdout(), ui.FormatFieldPair("DeviceSN", note.DeviceSN))
+	}
 	if note.Abstract != "" {
 		fmt.Fprint(cmd.OutOrStdout(), ui.FormatFieldPair("Abstract", ui.Truncate(note.Abstract, 160)))
 	}

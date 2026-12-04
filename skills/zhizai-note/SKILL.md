@@ -67,6 +67,7 @@ description: |
 |---|---|
 | 从 14:00 录到 14:30，时长 30 分钟 | `--start "2026-09-18 14:00:00" --end "2026-09-18 14:30:00" --duration 1800`（**录制**时间，不是会议排期） |
 | 手机内录 / 实时录音 / 录音卡 | `--source phoneInternal\|realtime\|recordingCard`（仅用户明确指定才传，默认 offlineImport） |
+| 录音卡 SN 码 / 绑定录音卡文件 | `--device-sn <sn> --source recordingCard`（SN 码按字符串原样传，必须并进同一条 `save`） |
 | 定位在广州 | `--lat 23.1291 --lng 113.2644` |
 | 再记一句备注 | `--text "会后跟进渠道下沉"`（随手备注，不等于 AI 总结） |
 | 图片备注 | `--remark "白板"` |

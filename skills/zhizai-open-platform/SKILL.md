@@ -79,6 +79,7 @@ metadata:
 
 - **总结/问答**：按最终选用模版填充真实笔记；缺失标「未提及」；不默认整段贴出模版原文。
 - **笔记列表**：`id`、`title`、中文类型、`create_time`；有 `summary` 用总结否则 `abstract`。`note_type` 必须转中文（见 `note.md`）。
+- **笔记集（全文纯中文铁律，严禁中英混杂）**：全文（含表格与任何补充文字）只允许纯中文自然语言，**严禁**出现 `status`、`00A`、`total`、`pages`、`restricted`、`MEMBER`、`ADMIN`、`T`、`F`、`contentTotal` 等任何 JSON 字段名、分页参数或内部状态码，也**严禁**括号附带原值（如 `受限 (restricted)`、`正常（00A）`、`total=4`）；禁止在表格下方画蛇添足罗列用户未询问的内部状态或分页参数。映射：`ADMIN`→`管理员`、`MEMBER`/空值→`成员`；`T`/`true`→`可编辑`、`F`/`false`→`不可编辑`；`private`→`私密`、`public`→`公开`、`restricted`→`部分可见`；用户要求的列（`knowledgeName`、`userName`、`contentTotal`、`createTime` 等）须完整列出。
 - **新建成功**：返回真实 ID、标题、`note_state`；`pending` 等说明处理中并可查进度。
 - **进度查询**：只报告系统处理阶段，不当作正文内容。
 - **空结果**：柔和说明未找到及相关检索范围，可建议换词/调时间，禁止编造。
