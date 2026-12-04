@@ -13,26 +13,27 @@ const DefaultNoteWaitTimeout = 10 * time.Minute
 
 // Note is a 智在记录 note item.
 type Note struct {
-	ID           string          `json:"id"`
-	Title        string          `json:"title"`
-	Summary      string          `json:"summary"`
-	Abstract     string          `json:"abstract"`
-	Content      json.RawMessage `json:"content,omitempty"`
-	Status       string          `json:"status"`
-	NoteType     string          `json:"note_type"`
-	NoteState    string          `json:"note_state"`
-	CreateTime   string          `json:"create_time"`
-	CreatorID    string          `json:"creator_id"`
-	SceneName    string          `json:"scene_name"`
-	SceneID      string          `json:"scene_id"`
-	SourceNoteID string          `json:"source_note_id,omitempty"`
-	NoteCategory *int            `json:"note_category,omitempty"`
-	DeviceSN     string          `json:"device_sn,omitempty"`
-	Latitude     string          `json:"latitude,omitempty"`
-	Longitude    string          `json:"longitude,omitempty"`
-	RecEndTime   string          `json:"rec_end_time,omitempty"`
-	AccountNum   string          `json:"account_num,omitempty"`
-	ShortURL     string          `json:"short_url,omitempty"`
+	ID              string          `json:"id"`
+	Title           string          `json:"title"`
+	Summary         string          `json:"summary"`
+	Abstract        string          `json:"abstract"`
+	Content         json.RawMessage `json:"content,omitempty"`
+	Status          string          `json:"status"`
+	NoteType        string          `json:"note_type"`
+	NoteState       string          `json:"note_state"`
+	CreateTime      string          `json:"create_time"`
+	CreatorID       string          `json:"creator_id"`
+	SceneName       string          `json:"scene_name"`
+	SceneID         string          `json:"scene_id"`
+	SourceNoteID    string          `json:"source_note_id,omitempty"`
+	NoteCategory    *int            `json:"note_category,omitempty"`
+	DeviceSN        string          `json:"device_sn,omitempty"`
+	Latitude        string          `json:"latitude,omitempty"`
+	Longitude       string          `json:"longitude,omitempty"`
+	RecEndTime      string          `json:"rec_end_time,omitempty"`
+	RecordingSource string          `json:"recording_source,omitempty"`
+	AccountNum      string          `json:"account_num,omitempty"`
+	ShortURL        string          `json:"short_url,omitempty"`
 }
 
 // NoteListData is the paginated note list payload.

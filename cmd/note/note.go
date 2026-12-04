@@ -101,6 +101,12 @@ func newGetCmd() *cobra.Command {
 			if note.SceneName != "" {
 				fmt.Fprint(cmd.OutOrStdout(), ui.FormatFieldPair("Scene", note.SceneName))
 			}
+			if note.RecordingSource != "" {
+				fmt.Fprint(cmd.OutOrStdout(), ui.FormatFieldPair("Source", note.RecordingSource))
+			}
+			if note.DeviceSN != "" {
+				fmt.Fprint(cmd.OutOrStdout(), ui.FormatFieldPair("DeviceSN", note.DeviceSN))
+			}
 			if note.ShortURL != "" {
 				fmt.Fprint(cmd.OutOrStdout(), ui.FormatFieldPair("ShortURL", note.ShortURL))
 			}
@@ -384,6 +390,10 @@ func printField(cmd *cobra.Command, note *client.Note, field string) error {
 		value = note.SceneID
 	case "short_url", "short-url":
 		value = note.ShortURL
+	case "device_sn":
+		value = note.DeviceSN
+	case "recording_source", "recording-source":
+		value = note.RecordingSource
 	case "content":
 		if len(note.Content) == 0 {
 			value = ""
